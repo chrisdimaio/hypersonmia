@@ -18,8 +18,10 @@ test.describe('Cookie editor', async () => {
 
     // Edit existing cookie
     await page.getByRole('button', { name: 'Edit' }).first().click();
-    await page.click('pre[role="presentation"]:has-text("bar")');
-    await page.locator('[data-testid="CookieValue"] >> textarea').nth(1).fill('123');
+    await page.getByTestId('CookieValue').locator('.CodeMirror').click();
+    await page.keyboard.press('Home');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.insertText('123');
     await page.locator('text=Done').nth(1).click();
     await page.getByRole('cell', { name: 'foo=b123ar; Expires=' }).click();
 
